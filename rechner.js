@@ -3,6 +3,7 @@
 const WERTE = {
   rentenwert: 42.52,          // € je Entgeltpunkt, 1.7.2026 bis 30.6.2027
   durchschnitt: 53452,        // vorläufiges Durchschnittsentgelt 2027
+  beitragssatz: 0.186,        // Beitragssatz der Rentenversicherung
   grenzeMonat: 8850,          // Beitragsbemessungsgrenze 2027, € im Monat
   abzugHeute: 0.3,            // % je Monat, § 77 SGB VI
   abzugEntwurf: 0.4           // % je Monat, Reformentwurf, nicht beschlossen
@@ -31,20 +32,34 @@ function rente(s, alter, art = s.art) {
   return { alter, frueher, monate, abzug, basis, betrag: basis * (1 - abzug) };
 }
 
-// Alter, ab dem der spätere Start insgesamt mehr gebracht hat: M × F ÷ (S − F)
-function gleichstand(frueh, spaet) {
-  const mehr = spaet.betrag - frueh.betrag;
-  if (mehr < 0.005 || spaet.alter <= frueh.alter) return null;
-  const monate = (spaet.alter - frueh.alter) * frueh.betrag / mehr;
+// Alter, ab dem der spätere Start insgesamt mehr gebracht hat: M × F ÷ (S − F).
+// zins: Realzins in % pro Jahr, mit dem früher erhaltenes Geld weiterarbeitet (0 = einfache Summe).
+function gleichstand(frueh, spaet, zins = 0) {
+  const mehr = spaet.betrag - frueh.betrag, M = spaet.alter - frueh.alter;
+  if (mehr < 0.005 || M <= 0) return null;
+  let monate = M * frueh.betrag / mehr;
+  if (zins) {
+    const k = Math.log(1 + zins / 100) / 12, rest = (spaet.betrag - frueh.betrag * Math.exp(k * M)) / mehr;
+    if (rest <= 0) return null;
+    monate = -Math.log(rest) / k;
+  }
   return { monate, alter: spaet.alter + monate };
 }
 
-// Summe aller Renten bis zu einem Alter
-const summe = (r, bis) => r.betrag * Math.max(0, bis - r.alter);
+// Summe aller Renten bis zu einem Alter, bei Zins bewertet zum Zeitpunkt `bezug`
+function summe(r, bis, zins = 0, bezug = r.alter) {
+  if (bis <= r.alter) return 0;
+  if (!zins) return r.betrag * (bis - r.alter);
+  const k = Math.log(1 + zins / 100) / 12;
+  return r.betrag * (Math.exp(-k * (r.alter - bezug)) - Math.exp(-k * (bis - bezug))) / k;
+}
+
+// Einmalzahlung, die den Abzug ausgleicht (§ 187a SGB VI): verlorene Punkte × Preis ÷ Zugangsfaktor
+const ausgleich = r => r.basis * r.abzug / WERTE.rentenwert * WERTE.durchschnitt * WERTE.beitragssatz / (1 - r.abzug);
 
 // Rentenpunkte pro Jahr aus dem Monatsbrutto
 const punkteAusBrutto = brutto =>
   Math.round(Math.min(brutto, WERTE.grenzeMonat) * 12 / WERTE.durchschnitt * 100) / 100;
 
 if (typeof module !== 'undefined')
-  module.exports = { WERTE, regelalter, fruehestens, abzugsmonate, rente, gleichstand, summe, punkteAusBrutto };
+  module.exports = { WERTE, regelalter, fruehestens, abzugsmonate, rente, gleichstand, summe, ausgleich, punkteAusBrutto };
