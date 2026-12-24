@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Früher in Rente</title>
+<meta name="claude:search" content="Rentenrechner: Was kostet es, früher in Rente zu gehen, und ab welchem Alter rentiert sich längeres Arbeiten? Mit Helfer in fünf Fragen, gesetzlichem Rentenalter nach Geburtsjahr, Szenarien im Vergleich, Beispieldateien zum Laden und den Formeln. Dunkelblaues Band mit Verlaufskurve. Auch: Rentenabschlag, Frührente, Break-even.">
+<meta name="description" content="Was kostet es, früher in Rente zu gehen? Mit Helfer, Szenarien und Beispielen. Alles bleibt in deinem Browser.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="stil.css">
+</head><body>
+<header class="band"><div class="in">
+<h1>Früher in Rente</h1>
+<p class="say" id="say" aria-live="polite"></p>
+<button type="button" class="knopf" id="helfer">Helfer starten: 5 kurze Fragen</button>
+<div class="keys">
+<div><div class="zahl" id="kNeu"></div><span>Rente im Monat, brutto</span></div>
+<div><div class="zahl hot" id="kWeg"></div><span id="kPct"></span></div>
+<div><div class="zahl" id="kGleich"></div><span>Alter beim Gleichstand</span></div>
+</div>
+<svg id="kurve" role="img" aria-label="Vorsprung des früheren Rentenstarts nach Alter"></svg>
+<div class="alter"><label for="alter" id="alterL"></label><input type="range" id="alter" min="68" max="100" step="1"></div>
+</div></header>
+<main>
+<section class="in"><h2>Beispiele zum Ausprobieren</h2><p class="lead">Die Personen sind erfunden. Antippen lädt die Werte.</p>
+<div class="karten" id="bsp"></div>
+<div class="datei"><h3>Eigene Werte sichern</h3><p><small>Die Datei bleibt bei dir. Nichts wird hochgeladen.</small></p>
+<div class="reihe" style="margin-top:8px"><button type="button" class="leise" id="sichern">Als Datei speichern</button><button type="button" class="leise" id="laden">Datei laden</button><button type="button" class="leise" id="neu">Zurücksetzen</button><input type="file" id="dateiwahl" accept=".json,application/json" hidden></div>
+<p id="meldung" role="status"></p></div></section>
+
+<section class="in"><h2>Selbst einstellen</h2><div class="felder">
+<div class="f"><label for="jahr">Geburtsjahr</label><input type="number" id="jahr" inputmode="numeric" min="1959" max="2008" step="1"><small id="jahrS"></small></div>
+<div class="f"><label for="rente">Volle Monatsrente (€ brutto)</label><input type="number" id="rente" inputmode="decimal" min="0" max="20000" step="any"><small>Steht in deiner Renteninformation: die Rente zur Regelaltersgrenze, wenn du bis dahin weiter einzahlst.</small></div>
+<div class="f"><label for="art">Rentenart</label><select id="art"><option value="0">Mindestens 35 Jahre versichert</option><option value="1">Mindestens 45 Jahre versichert</option><option value="2">Schwerbehindert (GdB ab 50)</option></select><small id="artS"></small></div>
+<div class="f"><label for="start" id="startL"></label><input type="range" id="start" step="1"><div class="chips" id="startC"></div></div>
+<div class="f"><label for="abzug">Abzug pro Monat früher (%)</label><input type="number" id="abzug" inputmode="decimal" min="0" max="2" step="any"><div class="chips" id="abzugC"></div></div>
+<div class="f"><label for="punkte">Rentenpunkte, die pro Jahr fehlen</label><input type="number" id="punkte" inputmode="decimal" min="0" max="2.5" step="any"><small>1 Punkt entspricht einem Jahr Durchschnittsverdienst (53.452 € in 2027). Der Helfer rechnet ihn aus deinem Brutto aus.</small></div>
+</div></section>
+
+<section class="in"><h2 id="altH"></h2><dl class="alt" id="alt"></dl><p class="hinweis" id="reform"></p></section>
+<section class="in"><h2>Szenarien im Vergleich</h2><p class="lead" id="szL"></p><div class="sz" id="sz"></div></section>
+
+<section class="lohnt"><div class="in"><h2>Ab wann rentiert sich länger arbeiten?</h2><p class="lead">Vergleiche zwei Startalter miteinander.</p>
+<div class="zwei"><div><label for="va">Früher gehen mit</label><select id="va"></select></div><div><label for="vb">Später gehen mit</label><select id="vb"></select></div></div>
+<div class="zahl" id="vErg"></div><p id="vText"></p><dl id="formel"></dl></div></section>
+
+<section class="in fuss">
+<p>Nicht eingerechnet sind Rentenerhöhungen, Steuern, Krankenversicherung, Zinsen und das Gehalt, das beim früheren Aufhören wegfällt.</p>
+<p>Rechtsstand Dezember 2026: 0,3 % Abzug pro Monat, ein Rentenpunkt bringt 42,52 € im Monat. Das ist eine Schätzung und keine Rentenberatung. Verbindliche Auskunft gibt nur die <a href="https://www.deutsche-rentenversicherung.de">Deutsche Rentenversicherung</a>.</p>
+<p>Deine Eingaben bleiben in deinem Browser und werden nirgends hingeschickt. Es gibt keine Cookies und keine Statistik. Die Website liegt bei GitHub, das beim Aufruf wie jeder Anbieter technische Daten wie die IP-Adresse verarbeitet.</p>
+</section></main>
+
+<dialog id="dlg" aria-labelledby="hT"><form id="hForm" novalidate>
+<div class="stand"><i id="hBalken"></i></div><small id="hNr"></small><h2 id="hT"></h2><div id="hInhalt"></div><p id="hFehler" role="alert"></p>
+<div class="unten"><button type="button" class="leise" id="hZ"></button><button class="knopf" id="hW"></button></div>
+</form></dialog>
+<script src="rechner.js"></script><script src="beispiele.js"></script><script src="app.js"></script>
+</body></html>

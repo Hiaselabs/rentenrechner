@@ -1,0 +1,13 @@
+{
+  "app": "rentenrechner",
+  "version": 1,
+  "name": "Teilzeit, 1 Jahr früher",
+  "werte": {
+    "jahr": 1965,
+    "rente": 1100,
+    "art": 0,
+    "start": 792,
+    "abzug": 0.3,
+    "punkte": 0.5
+  }
+}

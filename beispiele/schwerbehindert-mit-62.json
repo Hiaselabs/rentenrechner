@@ -1,0 +1,13 @@
+{
+  "app": "rentenrechner",
+  "version": 1,
+  "name": "Mit Schwerbehinderung",
+  "werte": {
+    "jahr": 1967,
+    "rente": 1500,
+    "art": 2,
+    "start": 744,
+    "abzug": 0.3,
+    "punkte": 0.8
+  }
+}

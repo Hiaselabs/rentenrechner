@@ -1,0 +1,13 @@
+{
+  "app": "rentenrechner",
+  "version": 1,
+  "name": "Jahrgang 1963",
+  "werte": {
+    "jahr": 1963,
+    "rente": 1800,
+    "art": 0,
+    "start": 768,
+    "abzug": 0.3,
+    "punkte": 1
+  }
+}

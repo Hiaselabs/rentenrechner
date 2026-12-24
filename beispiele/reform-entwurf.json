@@ -1,0 +1,13 @@
+{
+  "app": "rentenrechner",
+  "version": 1,
+  "name": "Mit dem Reformentwurf",
+  "werte": {
+    "jahr": 1972,
+    "rente": 2000,
+    "art": 0,
+    "start": 768,
+    "abzug": 0.4,
+    "punkte": 1
+  }
+}

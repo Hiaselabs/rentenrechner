@@ -1,0 +1,13 @@
+{
+  "app": "rentenrechner",
+  "version": 1,
+  "name": "Handwerker, 45 Jahre gearbeitet",
+  "werte": {
+    "jahr": 1966,
+    "rente": 1700,
+    "art": 1,
+    "start": 780,
+    "abzug": 0.3,
+    "punkte": 0.9
+  }
+}
