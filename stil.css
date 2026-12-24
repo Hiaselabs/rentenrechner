@@ -37,7 +37,7 @@ main,footer{max-width:1020px;margin:auto;padding:0 16px}
 
 .kopf{text-align:center}.kopf .label{color:var(--soft)}
 .wahlrad{display:flex;align-items:center;justify-content:center;gap:clamp(14px,5vw,40px);margin:4px 0}
-.riesig{font-size:clamp(4.4rem,22vw,7.4rem);min-width:1.25em;line-height:1}.riesig.lang{font-size:clamp(1.5rem,8vw,4rem);line-height:2;white-space:nowrap}
+.riesig{font-size:clamp(4.4rem,22vw,7.4rem);min-width:1.25em;line-height:1}.riesig.lang{font-size:clamp(1.5rem,8vw,4rem);line-height:1.2;padding:.2em 0}
 .plusminus{width:60px;height:60px;flex:none;border:0;border-radius:50%;background:var(--feld);color:var(--link);font-size:1.9rem;line-height:1;font-weight:400}
 .plusminus:disabled{opacity:.35;cursor:default}
 .unter{font-size:1.1rem;font-weight:500}

@@ -12,7 +12,7 @@ let s = { ...START }, szen = [], X = {};
 const n = (x, d = 0) => x.toLocaleString('de-DE', { maximumFractionDigits: d });
 const eur = x => n(Math.round(x)) + '\u00a0€';
 const eins = m => (m / 12).toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-const kurz = m => { m = Math.round(m); return Math.floor(m / 12) + (m % 12 ? ` J. ${m % 12} M.` : ''); };
+const kurz = m => { m = Math.round(m); return Math.floor(m / 12) + (m % 12 ? `\u00a0J. ${m % 12}\u00a0M.` : ''); };
 const dauer = m => {
   m = Math.round(m);
   const j = Math.floor(m / 12), r = m % 12;
